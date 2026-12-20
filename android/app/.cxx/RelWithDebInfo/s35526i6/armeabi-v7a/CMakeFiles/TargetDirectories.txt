@@ -1,0 +1,2 @@
+/Users/razinsoft/development/Projects/ready-ecommerce-saller-flutter/android/app/.cxx/RelWithDebInfo/s35526i6/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/razinsoft/development/Projects/ready-ecommerce-saller-flutter/android/app/.cxx/RelWithDebInfo/s35526i6/armeabi-v7a/CMakeFiles/rebuild_cache.dir
