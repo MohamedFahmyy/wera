@@ -1,38 +1,70 @@
-#!/bin/sh
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
-echo "Deploying application ..."
+BRANCH="${1:-main}"
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$APP_DIR"
 
-# Enter maintenance mode
-php artisan down
-    # Install dependencies based on lock file
-    # composer update --no-interaction
+echo "==> Deploying WERA (weraplus.com) from branch: $BRANCH"
 
-    # Migrate database
-    php artisan migrate --force
+# Always exit maintenance mode even if a step fails
+cleanup() {
+    php artisan up >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
 
-    # Note: If you're using queue workers, this is the place to restart them.
+# 1. Enter maintenance mode
+echo "==> Entering maintenance mode..."
+php artisan down --retry=60 || true
 
-    sudo chmod -R 777 storage
+# 2. Pull latest code
+echo "==> Pulling latest changes from origin/$BRANCH..."
+git fetch origin "$BRANCH"
+git reset --hard "origin/$BRANCH"
 
-    # Run database seeder
-    # php artisan db:seed PageSeeder --force
-    # php artisan db:seed MenuSeeder --force
-    # php artisan db:seed CountrySeeder --force
-    # php artisan db:seed PermissionSeeder --force
-    # php artisan db:seed FooterSeeder --force
-    # php artisan db:seed RiderSeeder --force
-    # php artisan db:seed FooterSeeder --force
+# 3. Install PHP dependencies (production)
+if command -v composer >/dev/null 2>&1; then
+    echo "==> Installing Composer dependencies..."
+    composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+else
+    echo "==> Composer not found in PATH; skipping composer install."
+fi
 
-    # Clear cache
-    # php artisan route:clear
-    # php artisan config:cache
+# 4. Ensure writable directories & storage link
+echo "==> Ensuring storage & cache directories..."
+mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache
+chmod -R 775 storage bootstrap/cache || true
+php artisan storage:link || true
 
-    # Compile assets
-    # npm update --no-interaction
-    npm run build --no-interaction
+# 5. Run database migrations
+echo "==> Running database migrations..."
+php artisan migrate --force
 
-# Exit maintenance mode
+# 6. Build frontend assets (if Node/npm is available)
+if command -v npm >/dev/null 2>&1; then
+    echo "==> Building frontend assets..."
+    if [ -f package-lock.json ]; then
+        npm ci --no-audit --no-fund
+    else
+        npm install --no-audit --no-fund
+    fi
+    npm run build
+else
+    echo "==> npm not found in PATH; skipping frontend build."
+fi
+
+# 7. Clear & rebuild Laravel caches
+echo "==> Refreshing Laravel caches..."
+php artisan optimize:clear
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+
+# 8. Restart queue workers (if running)
+php artisan queue:restart >/dev/null 2>&1 || true
+
+# 9. Exit maintenance mode
+echo "==> Bringing application back online..."
 php artisan up
 
-echo "Application deployed!"
+echo "==> Deployment complete! (weraplus.com)"
