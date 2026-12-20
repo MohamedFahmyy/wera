@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('notifications', function (Blueprint $table) {
-            $table->dropForeignIdFor(Withdraw::class);
+            $table->dropConstrainedForeignIdFor(Withdraw::class);
         });
     }
 };

@@ -24,7 +24,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('products', function (Blueprint $table) {
-            $table->dropColumn('unit_id');
+            $table->dropConstrainedForeignIdFor(Unit::class);
             $table->dropColumn('min_order_quantity');
         });
     }

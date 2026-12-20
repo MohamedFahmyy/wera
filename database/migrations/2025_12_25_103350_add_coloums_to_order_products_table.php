@@ -26,9 +26,16 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('order_products', function (Blueprint $table) {
-            $table->dropColumn('id');
+            // Restore standalone FK supporting index on order_id before dropping the composite index
+            $table->index('order_id', 'order_products_order_id_foreign');
+        });
+
+        Schema::table('order_products', function (Blueprint $table) {
+            $table->dropIndex(['order_id', 'product_id']);
+            $table->dropIndex(['created_at']);
             $table->dropColumn('buying_price');
             $table->dropTimestamps();
+            $table->dropColumn('id');
         });
     }
 };

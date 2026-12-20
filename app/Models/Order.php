@@ -28,6 +28,39 @@ class Order extends Model
         'risk_flags' => 'array',
     ];
 
+    protected static ?bool $hasOrderProductSkuColumn = null;
+
+    protected static ?float $orderProductSkuColumnCheckedAt = null;
+
+    protected const ORDER_PRODUCT_SKU_CACHE_TTL_SECONDS = 60.0;
+
+    /**
+     * Memoize the `order_products.sku` schema check with a short TTL so
+     * repeated relationship calls avoid repeated INFORMATION_SCHEMA queries
+     * while long-running queue workers refresh automatically after deploys.
+     */
+    protected static function hasOrderProductSkuColumn(): bool
+    {
+        $now = microtime(true);
+
+        if (
+            self::$hasOrderProductSkuColumn === null
+            || self::$orderProductSkuColumnCheckedAt === null
+            || ($now - self::$orderProductSkuColumnCheckedAt) >= self::ORDER_PRODUCT_SKU_CACHE_TTL_SECONDS
+        ) {
+            self::$hasOrderProductSkuColumn = Schema::hasColumn('order_products', 'sku');
+            self::$orderProductSkuColumnCheckedAt = $now;
+        }
+
+        return self::$hasOrderProductSkuColumn;
+    }
+
+    public static function resetOrderProductSkuColumnCache(): void
+    {
+        self::$hasOrderProductSkuColumn = null;
+        self::$orderProductSkuColumnCheckedAt = null;
+    }
+
     /**
      * Get all of the products for the Order.
      */
@@ -35,7 +68,7 @@ class Order extends Model
     {
         $pivotColumns = ['quantity', 'color', 'unit', 'size', 'price'];
 
-        if (Schema::hasColumn('order_products', 'sku')) {
+        if (self::hasOrderProductSkuColumn()) {
             $pivotColumns[] = 'sku';
         }
         return $this->belongsToMany(Product::class, 'order_products')->withPivot($pivotColumns)->withoutGlobalScopes();

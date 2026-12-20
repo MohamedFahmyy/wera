@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('generate_settings', function (Blueprint $table) {
-            //
+            $table->dropColumn(['product_description', 'page_description']);
         });
     }
 };

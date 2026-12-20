@@ -25,7 +25,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('generate_settings', function (Blueprint $table) {
-            $table->dropColumn(['footer_text', 'footer_description', 'footer_logo', 'footer_qrcode']);
+            $table->dropForeign(['footer_logo_id']);
+            $table->dropForeign(['footer_qrcode_id']);
+            $table->dropColumn(['footer_text', 'footer_description', 'footer_logo_id', 'footer_qrcode_id']);
         });
     }
 };

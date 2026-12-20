@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('generate_settings', function (Blueprint $table) {
-            $table->dropColumn('app_logo_id');
+            $table->dropConstrainedForeignId('app_logo_id');
         });
     }
 };

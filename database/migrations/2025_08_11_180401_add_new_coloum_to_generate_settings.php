@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('generate_settings', function (Blueprint $table) {
-            //
+            $table->dropColumn('return_order_within_days');
         });
     }
 };
