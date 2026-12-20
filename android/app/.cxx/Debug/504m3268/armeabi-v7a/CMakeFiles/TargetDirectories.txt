@@ -1,0 +1,2 @@
+/Users/razinsoft/development/Razinsoftprojects/ready-ecommerce-rider-2/android/app/.cxx/Debug/504m3268/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/razinsoft/development/Razinsoftprojects/ready-ecommerce-rider-2/android/app/.cxx/Debug/504m3268/armeabi-v7a/CMakeFiles/rebuild_cache.dir

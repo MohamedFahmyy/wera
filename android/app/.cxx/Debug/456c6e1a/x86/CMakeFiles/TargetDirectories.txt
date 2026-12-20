@@ -1,0 +1,2 @@
+/Users/flutterdev/projects/ready-ecommerce-rider/android/app/.cxx/Debug/456c6e1a/x86/CMakeFiles/edit_cache.dir
+/Users/flutterdev/projects/ready-ecommerce-rider/android/app/.cxx/Debug/456c6e1a/x86/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,298 @@
+{
+  "@@locale": "ar",
+
+  "welcomBack": "مرحبًا بعودتك!",
+  "@welcomBack": {},
+
+  "phoneNumber": "رقم الهاتف",
+  "@phoneNumber": {},
+
+  "enterPhoneNumber": "أدخل رقم الهاتف",
+  "@enterPhoneNumber": {},
+
+  "password": "كلمة المرور",
+  "@password": {},
+
+  "enterPassword": "أدخل كلمة المرور",
+  "@enterPassword": {},
+
+  "forgotPassword": "هل نسيت كلمة المرور؟",
+  "@forgotPassword": {},
+
+  "login": "تسجيل الدخول",
+  "@login": {},
+
+  "dontHaveAccount": "ليس لديك حساب؟",
+  "@dontHaveAccount": {},
+
+  "registerNow": "سجل الآن",
+  "@registerNow": {},
+
+  "myProfile": "ملفي الشخصي",
+  "@myProfile": {},
+
+  "registration": "التسجيل",
+  "@registration": {},
+
+  "firstName": "الاسم الأول",
+  "@firstName": {},
+
+  "enterFirstName": "أدخل الاسم الأول",
+  "@enterFirstName": {},
+
+  "lastName": "اسم العائلة",
+  "@lastName": {},
+
+  "enterLastName": "أدخل الاسم الأخير",
+  "@enterLastName": {},
+
+  "emailAddress": "البريد الإلكتروني",
+  "@emailAddress": {},
+
+  "enterEmailAddress": "أدخل البريد الإلكتروني",
+  "@enterEmailAddress": {},
+
+  "gender": "النوع",
+  "@gender": {},
+
+  "select": "اختر",
+  "@select": {},
+
+  "dob": "تاريخ الميلاد",
+  "@dob": {},
+
+  "drivingLicense": "رخصة القيادة",
+  "@drivingLicense": {},
+
+  "enterDrivingLicense": "أدخل رقم رخصة القيادة",
+  "@enterDrivingLicense": {},
+
+  "vehicleType": "نوع المركبة",
+  "@vehicleType": {},
+
+  "selectVehicleType": "اختر نوع المركبة",
+  "@selectVehicleType": {},
+
+  "addProfilePicture": "إضافة صورة شخصية",
+  "@addProfilePicture": {},
+
+  "camera": "التقاط صورة",
+  "@camera": {},
+
+  "gallery": "اختيار من المعرض",
+  "@gallery": {},
+
+  "register": "تسجيل",
+  "@register": {},
+
+  "enterRegPhnNumbr": "أدخل رقم هاتفك المسجل، وسنرسل لك رمزًا للتحقق لإعادة تعيين كلمة المرور.",
+  "@enterRegPhnNumbr": {},
+
+  "sendOTP": "إرسال الرمز",
+  "@sendOTP": {},
+
+  "enterOTP": "أدخل رمز التحقق",
+  "@enterOTP": {},
+
+  "weSendOTP": "لقد أرسلنا رمز التحقق إلى رقم هاتفك.",
+  "@weSendOTP": {},
+
+  "confirmOTP": "تأكيد الرمز",
+  "@confirmOTP": {},
+
+  "resendOTP": "إعادة إرسال الرمز",
+  "@resendOTP": {},
+
+  "resendOTPCode": "إعادة إرسال رمز التحقق",
+  "@resendOTPCode": {},
+
+  "createAPassword": "إنشاء كلمة مرور جديدة",
+  "@createAPassword": {},
+
+  "confirmPassword": "تأكيد كلمة المرور",
+  "@confirmPassword": {},
+
+  "setPassword": "تعيين كلمة المرور",
+  "@setPassword": {},
+
+  "registrationDone": "تم التسجيل بنجاح",
+  "@registrationDone": {},
+
+  "underview": "ملفك الشخصي قيد المراجعة",
+  "@underview": {},
+
+  "underReviewText": "تم إرسال ملفك الشخصي وهو الآن قيد المراجعة. سيتم إشعارك عند الموافقة عليه.",
+  "@underReviewText": {},
+
+  "viewProfile": "عرض الملف الشخصي",
+  "@viewProfile": {},
+
+  "completeJonIn": "الطلبات المكتملة",
+  "@completeJonIn": {},
+
+  "orderHistory": "سجل الطلبات",
+  "@orderHistory": {},
+
+  "language": "اللغة",
+  "@language": {},
+
+  "riderSupport": "دعم السائق",
+  "@riderSupport": {},
+
+  "termsAndConditions": "الشروط والأحكام",
+  "@termsAndConditions": {},
+
+  "privacyPolicy": "سياسة الخصوصية",
+  "@privacyPolicy": {},
+
+  "changePassword": "تغيير كلمة المرور",
+  "@changePassword": {},
+
+  "logout": "تسجيل الخروج",
+  "@logout": {},
+
+  "today": "اليوم",
+  "@today": {},
+
+  "searchOrder": "البحث عن طلب",
+  "@searchOrder": {},
+
+  "all": "الكل",
+  "@all": {},
+
+  "pending": "قيد الانتظار",
+  "@pending": {},
+
+  "delivered": "تم التوصيل",
+  "@delivered": {},
+
+  "reset": "إعادة تعيين",
+  "@reset": {},
+
+  "cancel": "إلغاء",
+  "@cancel": {},
+
+  "apply": "تطبيق",
+  "@apply": {},
+
+  "currentPassword": "كلمة المرور الحالية",
+  "@currentPassword": {},
+
+  "newPassword": "كلمة المرور الجديدة",
+  "@newPassword": {},
+
+  "confirmNewPassword": "تأكيد كلمة المرور الجديدة",
+  "@confirmNewPassword": {},
+
+  "updatePassword": "تحديث كلمة المرور",
+  "@updatePassword": {},
+
+  "todaysOrders": "طلبات اليوم",
+  "@todaysOrders": {},
+
+  "todo": "قيد التنفيذ",
+  "@todo": {},
+
+  "complete": "مكتملة",
+  "@complete": {},
+
+  "orderID": "رقم الطلب",
+  "@orderID": {},
+
+  "viewDetails": "عرض التفاصيل",
+  "@viewDetails": {},
+
+  "orderDetails": "تفاصيل الطلب",
+  "@orderDetails": {},
+
+  "paid": "مدفوع",
+  "@paid": {},
+
+  "cashCollection": "المبلغ المطلوب تحصيله",
+  "@cashCollection": {},
+
+  "deliveryBetween": "موعد التسليم بين",
+  "@deliveryBetween": {},
+
+  "shippingInfo": "معلومات الشحن",
+  "@shippingInfo": {},
+
+  "pickup": "الاستلام",
+  "@pickup": {},
+
+  "getDirection": "الاتجاهات",
+  "@getDirection": {},
+
+  "dropOff": "التسليم",
+  "@dropOff": {},
+
+  "call": "اتصال",
+  "@call": {},
+
+  "active": "نشط",
+  "@active": {},
+
+  "delivering": "جاري التوصيل",
+  "@delivering": {},
+
+  "slideToStartPickUp": "اسحب لبدء الاستلام",
+  "@slideToStartPickUp": {},
+
+  "slideToPickupConfirm": "اسحب لتأكيد الاستلام",
+  "@slideToPickupConfirm": {},
+
+  "success": "تم بنجاح",
+  "@success": {},
+
+  "slideToConfirmDelivery": "اسحب لتأكيد التسليم",
+  "@slideToConfirmDelivery": {},
+
+  "deliveryConfirmed": "تم تأكيد التسليم",
+  "@deliveryConfirmed": {},
+
+  "somethingWentWrong": "حدث خطأ ما",
+  "@somethingWentWrong": {},
+
+  "makesureCashCollect": "تأكد من تحصيل المبلغ النقدي",
+  "@makesureCashCollect": {},
+
+  "amountOf": "المبلغ",
+  "@amountOf": {},
+
+  "yesCollect": "نعم، تم التحصيل",
+  "@yesCollect": {},
+
+  "theme": "المظهر",
+  "@theme": {},
+
+  "cashCollected": "تم تحصيل المبلغ النقدي",
+  "@cashCollected": {},
+
+  "invalidPhnNmbr": "رقم الهاتف غير صالح",
+  "@invalidPhnNmbr": {},
+
+  "phoneNumberRequired": "رقم الهاتف مطلوب",
+  "@phoneNumberRequired": {},
+
+  "numberMustBeDigit": "الرقم المدخل غير صحيح",
+  "@numberMustBeDigit": {},
+
+  "numberWillbeMaxDigit": "تم تجاوز الحد الأقصى لعدد الأرقام",
+  "@numberWillbeMaxDigit": {},
+
+  "updateProfile": "تحديث الملف الشخصي",
+  "@updateProfile": {},
+
+  "areyousurelogout": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+  "@areyousurelogout": {},
+
+  
+  "yes": "نعم",
+     "@yes": {},
+
+"no": "لا",
+"@no": {}
+
+  
+
+}
