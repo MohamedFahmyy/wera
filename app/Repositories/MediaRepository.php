@@ -46,17 +46,26 @@ class MediaRepository extends Repository
     }
 
     /**
-     * Update a media file based on the request.
+     * Update a media file based on the request, or store a new one when no
+     * existing Media record is attached yet.
      *
      * @param  UploadedFile  $file  The file to be uploaded
      * @param  string  $path  The path for the file
      * @param  ?string  $type  The type of the file
-     * @param  Media  $media  The media object to be updated
-     * @return Media The updated media object
+     * @param  ?Media  $media  The media object to be updated, or null to create a new record
+     * @return Media The updated or newly created media object
      */
-    public static function updateByRequest(UploadedFile $file, string $path, ?string $type, Media $media): Media
+    public static function updateByRequest(UploadedFile $file, string $path, ?string $type, ?Media $media = null): Media
     {
-        $path = Storage::disk('public')->put('/' . trim($path, '/'), $file);
+        if ($media === null) {
+            return self::storeByRequest($file, $path, $type);
+        }
+
+        $storedPath = Storage::disk('public')->put('/' . trim($path, '/'), $file);
+
+        if ($storedPath === false) {
+            throw new \RuntimeException('Failed to store uploaded media file.');
+        }
 
         $extension = $file->extension();
 
@@ -64,16 +73,22 @@ class MediaRepository extends Repository
             $type = in_array($extension, ['jpg', 'png', 'jpeg', 'gif']) ? 'image' : $extension;
         }
 
-        if (Storage::exists($media->src)) {
-            Storage::delete($media->src);
-        }
+        $oldSrc = $media->src;
 
         $media->update([
             'type' => $type,
             'name' => $file->getClientOriginalName(),
-            'src' => $path,
+            'src' => $storedPath,
             'extension' => $extension,
         ]);
+
+        if (filled($oldSrc) && $oldSrc !== $storedPath) {
+            if (Storage::disk('public')->exists($oldSrc)) {
+                Storage::disk('public')->delete($oldSrc);
+            } elseif (Storage::exists($oldSrc)) {
+                Storage::delete($oldSrc);
+            }
+        }
 
         return $media;
     }

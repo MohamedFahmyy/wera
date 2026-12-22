@@ -80,7 +80,7 @@ class ShopRepository extends Repository
             'delivery_charge' => $request->delivery_charge ?? 0,
             'address' => $request->address,
             'description' => $request->description,
-            'min_order_amount' => $request->min_order_amount ?? $shop->min_order_amount,
+            'min_order_amount' => $request->min_order_amount ?? $shop->min_order_amount ?? 0,
             'prefix' => $request->prefix ?? $shop->prefix,
             'opening_time' => $request->opening_time ?? $shop->opening_time,
             'closing_time' => $request->closing_time ?? $shop->closing_time,
@@ -99,7 +99,7 @@ class ShopRepository extends Repository
         // update shop
         self::update($shop, [
             'delivery_charge' => $request->delivery_charge ?? 0,
-            'min_order_amount' => $request->min_order_amount ?? $shop->min_order_amount,
+            'min_order_amount' => $request->min_order_amount ?? $shop->min_order_amount ?? 0,
             'prefix' => $request->prefix ?? $shop->prefix,
             'opening_time' => $openTime,
             'closing_time' => $closeTime,
